@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Surprise For You! 💝</title>
+  <meta name="description" content="A beautiful and heartfelt birthday surprise created especially for you.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background animation canvas -->
+  <canvas id="animation-canvas"></canvas>
+
+  <!-- Web Audio Synth fallback notification toast -->
+  <div id="chime-status-toast" class="chime-note">
+    🎵 Experiencing offline chimes! Web Audio Synth fallback activated.
+  </div>
+
+  <!-- Main Floating Audio Bar Widget -->
+  <div id="floating-audio-widget" class="audio-widget">
+    <button id="audio-toggle" class="audio-btn" aria-label="Toggle Music">▶</button>
+    <label for="audio-volume" style="display:none;">Volume</label>
+    <input id="audio-volume" type="range" min="0" max="1" step="0.1" value="0.6" class="volume-slider" title="Music Volume">
+    <span style="font-size: 11px; font-weight: 600; color: var(--text-light);">Lofi Music</span>
+  </div>
+
+  <main class="screen-container">
+
+    <!-- 1️⃣ LOADING SCREEN -->
+    <section id="screen-loading" class="screen active">
+      <div class="cake-wrapper">
+        <div class="candle">
+          <div class="candle-flame"></div>
+        </div>
+        <div class="cake"></div>
+      </div>
+      <h1 style="font-size: 24px; font-weight: 700; color: var(--text-main);">Preparing your surprise...</h1>
+      <div class="progress-container">
+        <div id="load-progress" class="progress-bar"></div>
+      </div>
+      <div id="load-percentage" class="percentage-text">0%</div>
+    </section>
+
+    <!-- 2️⃣ WELCOME SCREEN -->
+    <section id="screen-welcome" class="screen">
+      <!-- Settings gear icon to customize name, letter, etc. -->
+      <button id="open-settings-gear" class="settings-gear" style="background:none; border:none;" title="Customize Surprise">⚙️</button>
+
+      <h1 id="welcome-name" class="welcome-title">🎉 Happy Birthday, Selvi ❤️</h1>
+      <p class="welcome-subtitle">A little surprise made especially for you.</p>
+      
+      <button id="btn-open-gift" class="btn-glass btn-primary">
+        Open Gift 🎁
+      </button>
+    </section>
+
+    <!-- 3️⃣ & 4️⃣ & 5️⃣ GIFT SCENE SCREEN (includes ambient floating balloons/hearts backgrounds) -->
+    <section id="screen-gift" class="screen">
+      <h1 style="font-size: 26px; font-weight: 700; margin-bottom: 5px;">Your Gift Has Arrived!</h1>
+      <p style="color: var(--text-light); font-size: 15px; margin-bottom: 10px;">Tap the box to open your surprise...</p>
+
+      <div id="gift-scene-id" class="gift-scene">
+        <!-- CSS 3D Gift Box -->
+        <div id="gift-box-cube" class="gift-box">
+          <div class="box-face face-front"></div>
+          <div class="box-face face-back"></div>
+          <div class="box-face face-left"></div>
+          <div class="box-face face-right"></div>
+          <div class="box-face face-bottom"></div>
+        </div>
+        <!-- Separated lid that flies off -->
+        <div id="gift-box-lid" class="gift-lid">
+          <div class="lid-face lid-top">
+            <div class="ribbon-bow">
+              <div class="bow-loop bow-left"></div>
+              <div class="bow-loop bow-right"></div>
+            </div>
+          </div>
+          <div class="lid-face lid-front"></div>
+          <div class="lid-face lid-back"></div>
+          <div class="lid-face lid-left"></div>
+          <div class="lid-face lid-right"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6️⃣ PHOTO GALLERY SCREEN -->
+    <section id="screen-gallery" class="screen">
+      <h1 style="font-size: 26px; font-weight: 700; margin-bottom: 8px;">A Gallery of Memories 📸</h1>
+      <p style="color: var(--text-light); font-size: 15px; margin-bottom: 20px;">Looking back at our beautiful times together...</p>
+
+      <div class="gallery-wrapper">
+        <!-- Slides -->
+        <div class="gallery-slides">
+          <div class="gallery-slide active">
+            <img src="assets/memory_1.jpg" alt="Memory One">
+            <div id="caption-1" class="gallery-caption">One of my favorite memories.</div>
+          </div>
+          <div class="gallery-slide">
+            <img src="assets/memory_2.jpg" alt="Memory Two">
+            <div id="caption-2" class="gallery-caption">Your beautiful smile.</div>
+          </div>
+          <div class="gallery-slide">
+            <img src="assets/memory_3.jpg" alt="Memory Three">
+            <div id="caption-3" class="gallery-caption">Our happiest day.</div>
+          </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <button id="gallery-prev-btn" class="gallery-nav gallery-prev" aria-label="Previous Slide">‹</button>
+        <button id="gallery-next-btn" class="gallery-nav gallery-next" aria-label="Next Slide">›</button>
+      </div>
+
+      <button id="btn-read-letter" class="btn-glass btn-primary">
+        Read Letter 💌
+      </button>
+    </section>
+
+    <!-- 7️⃣ BIRTHDAY LETTER SCREEN -->
+    <section id="screen-letter" class="screen">
+      <h1 style="font-size: 26px; font-weight: 700; margin-bottom: 20px;">A Heartfelt Letter ✍️</h1>
+      
+      <div class="letter-card">
+        <span id="letter-text-content" class="letter-text"></span>
+        <span class="cursor-blink">|</span>
+      </div>
+
+      <button id="btn-celebrate" class="btn-glass btn-primary" style="opacity: 0; pointer-events: none; transition: opacity 0.8s ease;">
+        Celebrate! 🎆
+      </button>
+    </section>
+
+    <!-- 8️⃣ FIREWORKS CELEBRATION -->
+    <section id="screen-celebration" class="screen">
+      <h1 class="fireworks-header">🎂 HAPPY BIRTHDAY  SELVI 🎂</h1>
+      <p class="fireworks-subtitle">
+        Wishing you the most magical day ever! ✨
+      </p>
+    </section>
+
+    <!-- 9️⃣ FINAL SCREEN -->
+    <section id="screen-final" class="screen">
+      <span class="heart-main">❤️</span>
+      <h1 style="font-size: 34px; font-weight: 800; margin-bottom: 10px;">Thank You</h1>
+      <p style="color: var(--text-light); font-size: 16px; margin-bottom: 20px; line-height: 1.5;">
+        I Hope This Little Surprise<br>
+        Made You Smile.<br><br>
+        Happy Birthday Once Again!<br>
+        I'll Always Love Our Friendship And You❤️
+      </p>
+
+      <div style="display: flex; flex-direction: column; gap: 10px; width: 100%; align-items: center;">
+        <button id="btn-last-surprise" class="btn-glass btn-primary" style="width: 80%; justify-content: center;">
+          One Last Surprise 💝
+        </button>
+        <button id="btn-replay" class="btn-glass" style="width: 80%; justify-content: center; margin-top: 5px;">
+          Replay Surprise 🔄
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 🌟 EXTRA "WOW" OVERLAY FOR ONE LAST SURPRISE -->
+  <div id="last-surprise-overlay" class="quote-overlay">
+    <div class="quote-card">
+      <div class="heart-icon">💝</div>
+      <p class="quote-text">
+        No matter where life takes us, I hope your life is always filled with happiness. Every time I see you, my mood instantly becomes brighter, and your smile makes everything feel better. Happy Birthday! ❤️
+      </p>
+      <div style="display: flex; gap: 10px; justify-content: center; width: 100%; flex-wrap: wrap;">
+        <button id="btn-open-memory-lane" class="btn-glass btn-primary" style="margin-top: 0; padding: 12px 20px; font-size: 15px;">
+          Our Memory Lane 📸
+        </button>
+        <button id="btn-close-last-surprise" class="btn-glass" style="margin-top: 0; padding: 12px 20px; font-size: 15px;">
+          Close ✨
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 📸 50+ PHOTOS MEMORY LANE GALLERY OVERLAY -->
+  <div id="memory-lane-overlay" class="quote-overlay" style="background: radial-gradient(circle, rgba(255,240,243,0.98) 0%, rgba(255,229,236,1) 100%);">
+    <div class="memory-lane-container">
+      <h2 style="font-size: 28px; font-weight: 800; margin-bottom: 5px; color: var(--text-main);">Our Memory Lane 💖</h2>
+      <p style="color: var(--text-light); font-size: 15px; margin-bottom: 20px;">50+ Moments of Happiness, Friendship & Smiles</p>
+      
+      <!-- Polaroid grid container -->
+      <div id="polaroid-grid" class="polaroid-grid-layout">
+        <!-- Javascript will populate cards here dynamically -->
+      </div>
+      
+      <div>
+        <button id="btn-close-memory-lane" class="btn-glass btn-primary" style="margin-top: 0;">
+          Back to End ✨
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOMIZATION SETTINGS MODAL -->
+  <div id="settings-customizer" class="settings-modal">
+    <div class="settings-content">
+      <h2 class="settings-title">Personalize Surprise ⚙️</h2>
+      
+      <div class="settings-group">
+        <label for="setting-name">Recipient's Name</label>
+        <input type="text" id="setting-name" placeholder="Aria">
+      </div>
+
+      <div class="settings-group">
+        <label for="setting-letter">Birthday Letter Text</label>
+        <textarea id="setting-letter" rows="6" placeholder="Write your heartfelt letter here..."></textarea>
+      </div>
+
+      <div class="settings-group">
+        <label for="setting-mem1">Gallery Slide 1 Caption</label>
+        <input type="text" id="setting-mem1" placeholder="Caption for image 1">
+      </div>
+
+      <div class="settings-group">
+        <label for="setting-mem2">Gallery Slide 2 Caption</label>
+        <input type="text" id="setting-mem2" placeholder="Caption for image 2">
+      </div>
+
+      <div class="settings-group">
+        <label for="setting-mem3">Gallery Slide 3 Caption</label>
+        <input type="text" id="setting-mem3" placeholder="Caption for image 3">
+      </div>
+
+      <div class="settings-actions">
+        <button id="btn-settings-close" class="btn-settings-close">Cancel</button>
+        <button id="btn-settings-save" class="btn-settings-save">Save & Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
